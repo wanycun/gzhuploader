@@ -1127,7 +1127,7 @@ def api_typeset(name, spec_in=None):
     sys.path.insert(0, os.path.join(TARGET, 'typeset'))
     import render_engine as R
     spec = package_spec(name, load_settings())
-    html = R.render_article(R.prepare_spec(spec))
+    html = R.render_article(spec)
     with open(os.path.join(pdir, 'content.html'), 'w', encoding='utf-8') as f:
         f.write(html)
     return {'ok': True, 'name': name, 'bytes': len(html)}, 200
